@@ -1,0 +1,1 @@
+const Journal={async get(date=dateKey()){return(await DB.all('journal')).find(x=>x.date===date)},async save(date,data){const old=await this.get(date);await DB.put('journal',{id:old?.id||date,date,...data,updatedAt:new Date().toISOString()})}};
